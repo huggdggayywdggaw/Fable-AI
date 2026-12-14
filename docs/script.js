@@ -43,6 +43,8 @@ const finePointer = window.matchMedia('(pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (glow && finePointer && !reduceMotion) {
+  document.documentElement.classList.add('cursor-none');
+
   let targetX = window.innerWidth / 2;
   let targetY = window.innerHeight / 2;
   let x = targetX;
@@ -54,9 +56,17 @@ if (glow && finePointer && !reduceMotion) {
     glow.classList.add('on');
   });
 
+  document.addEventListener('pointerover', (event) => {
+    const hot = event.target instanceof Element && !!event.target.closest('a, button');
+    glow.classList.toggle('hot', hot);
+  });
+
+  window.addEventListener('pointerdown', () => glow.classList.add('click'));
+  window.addEventListener('pointerup', () => glow.classList.remove('click'));
+
   const follow = () => {
-    x += (targetX - x) * 0.18;
-    y += (targetY - y) * 0.18;
+    x += (targetX - x) * 0.22;
+    y += (targetY - y) * 0.22;
     glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     requestAnimationFrame(follow);
   };
