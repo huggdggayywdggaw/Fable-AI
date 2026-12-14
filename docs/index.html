@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -52,6 +52,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#models">Models</a>
+      <a href="#hardware">Hardware</a>
       <a href="#requirements">Requirements</a>
       <a href="#credits">Credits</a>
       <a class="nav-cta" href="#download">Download <span>↗</span></a>
@@ -251,10 +252,47 @@
       <p class="concept-note">Put the file in the <code>models</code> folder, then select it on the Model page of the overlay. The class IDs for body and head in <code>config.ini</code> must match the model. These pages belong to other people: read their licence and notes, and run only files you trust.</p>
     </section>
 
+    <section class="section-wrap section" id="hardware">
+      <div class="section-heading">
+        <div><div class="eyebrow">08 / HARDWARE</div><h2>Boards that<br><span>send the input.</span></h2></div>
+        <p>Fable AI can send the movement to a small board instead of the Windows mouse stack. These are the boards it supports. Each card opens the seller's page in a new tab.</p>
+      </div>
+      <div class="hardware-grid">
+        <a class="hw-card" href="https://www.amazon.com/MAKCU-MAKCM-Development-Pre-flashed-Passthrough/dp/B0F9V4LRTY" target="_blank" rel="noopener">
+          <div class="hw-shot"><img src="img/makcu.jpg" alt="MAKCU USB passthrough bridge board with its two USB cables" width="679" height="598" loading="lazy"></div>
+          <div class="hw-body">
+            <span class="path-tag">USB BRIDGE</span>
+            <h3>MAKCU <span class="model-arrow">↗</span></h3>
+            <p>A pre-flashed MAKCU board. It connects over USB serial, and the board sends the final mouse report itself.</p>
+            <span class="hw-buy">Buy on Amazon</span>
+          </div>
+        </a>
+        <a class="hw-card" href="https://www.amazon.com/waveshare-Development-Raspberry-Dual-Architecture-Microcontroller/dp/B0DXF4WPRV/ref=sr_1_12?sr=8-12" target="_blank" rel="noopener">
+          <div class="hw-shot"><img src="img/rp2350.jpg" alt="Waveshare RP2350 development board" width="1029" height="877" loading="lazy"></div>
+          <div class="hw-body">
+            <span class="path-tag">RP2350</span>
+            <h3>RP2350 board <span class="model-arrow">↗</span></h3>
+            <p>A Waveshare RP2350 board. Flash the RP2350 firmware, plug it in, then pick RP2350 on the Input page.</p>
+            <span class="hw-buy">Buy on Amazon</span>
+          </div>
+        </a>
+        <a class="hw-card" href="https://www.pjrc.com/teensy/" target="_blank" rel="noopener">
+          <div class="hw-shot"><img src="img/teensy.jpg" alt="Teensy 4.1 development board" width="493" height="142" loading="lazy"></div>
+          <div class="hw-body">
+            <span class="path-tag">TEENSY</span>
+            <h3>Teensy 4.1 <span class="model-arrow">↗</span></h3>
+            <p>Teensy 4.1 from PJRC. Fable AI can drive it over serial or RawHID.</p>
+            <span class="hw-buy">Buy from PJRC</span>
+          </div>
+        </a>
+      </div>
+      <p class="fine-print">The links and the pictures come from the sellers. Fable AI is not affiliated with them, and does not sell these boards. Price, stock and shipping are the seller's. You can use Fable AI without a board.</p>
+    </section>
+
     <section class="download-section" id="download">
       <div class="section-wrap download-inner">
         <div>
-          <div class="eyebrow">08 / DOWNLOAD</div>
+          <div class="eyebrow">09 / DOWNLOAD</div>
           <h2>Get the<br><span>latest build.</span></h2>
           <p>The build comes from our own download server. The zip holds the program and its DLLs. Check the SHA-256 in the notes before you run it, and read the install steps first.</p>
           <p class="repo-warning" hidden>Set your repository name in <code>script.js</code> before you publish this page.</p>
@@ -274,7 +312,7 @@
     </section>
 
     <section class="section-wrap section legal" id="legal">
-      <div class="eyebrow">09 / THE FINE PRINT</div>
+      <div class="eyebrow">10 / THE FINE PRINT</div>
       <h2>Policies &amp; <span>terms.</span></h2>
       <div class="legal-grid">
         <article>
@@ -306,7 +344,7 @@
 
     <section class="section-wrap section credits" id="credits">
       <div class="section-heading">
-        <div><div class="eyebrow">10 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
+        <div><div class="eyebrow">11 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
         <p>Fable AI is designed, built and run by one person. The program, the model work and this page are all his.</p>
       </div>
       <div class="credits-grid">
@@ -347,6 +385,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
