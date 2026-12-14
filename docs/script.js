@@ -222,6 +222,35 @@ musicBtn.addEventListener('click', () => {
   else playMusic(true);
 });
 
+/* Volume slider, shown when the pointer is over the music button. */
+const musicVol = document.querySelector('#musicVol');
+
+const savedVolume = () => {
+  try {
+    const raw = localStorage.getItem('fable-volume');
+    if (raw === null) return 35;
+    const value = Number(raw);
+    return value >= 0 && value <= 100 ? value : 35;
+  } catch {
+    return 35;
+  }
+};
+
+const applyVolume = () => {
+  audio.volume = Number(musicVol.value) / 100;
+  musicVol.style.setProperty('--fill', musicVol.value + '%');
+};
+
+musicVol.value = String(savedVolume());
+applyVolume();
+
+musicVol.addEventListener('input', () => {
+  applyVolume();
+  try {
+    localStorage.setItem('fable-volume', musicVol.value);
+  } catch {}
+});
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#nav');
 

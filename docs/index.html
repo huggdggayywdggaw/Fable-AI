@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -320,7 +320,12 @@
 
   <!-- music.mp3 sits next to this page. Intro sounds: CC0, spritepilot.com/free-game-assets/sound-effects -->
   <audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
-  <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
-  <script src="script.js?v=5"></script>
+  <div class="music-dock">
+    <div class="music-vol">
+      <input id="musicVol" type="range" min="0" max="100" step="1" value="35" aria-label="Music volume">
+    </div>
+    <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
+  </div>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

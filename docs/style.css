@@ -186,7 +186,13 @@ footer{border-top:1px solid #ffffff18;padding:25px 0}
 .banner-float figcaption{position:absolute;left:22px;bottom:22px;font:9px 'DM Mono';letter-spacing:.16em;color:#e6d6ff;text-shadow:0 2px 10px #000}
 
 /* music */
-.music-btn{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1px solid #b77af877;background:#160f24e6;color:#d9bcff;font-size:18px;line-height:1;cursor:pointer;z-index:25;backdrop-filter:blur(10px);transition:.2s}
+.music-dock{position:fixed;right:22px;bottom:22px;z-index:25}
+.music-vol{position:absolute;right:0;bottom:calc(100% + 10px);padding:12px;border:1px solid #b77af877;border-radius:10px;background:#160f24ee;box-shadow:0 14px 40px #0008;opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.music-dock:hover .music-vol,.music-dock:focus-within .music-vol{opacity:1;transform:none;pointer-events:auto}
+.music-vol input{-webkit-appearance:none;appearance:none;display:block;width:128px;height:4px;border-radius:2px;background:linear-gradient(90deg,#b77af8 var(--fill,35%),#ffffff2e var(--fill,35%));outline:none;cursor:pointer}
+.music-vol input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border:0;border-radius:50%;background:#e6d6ff;box-shadow:0 0 12px #a855f7aa}
+.music-vol input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#e6d6ff}
+.music-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid #b77af877;background:#160f24e6;color:#d9bcff;font-size:18px;line-height:1;cursor:pointer;backdrop-filter:blur(10px);transition:.2s}
 .music-btn:hover{background:#241536;color:#fff}
 .music-btn.playing{box-shadow:0 0 22px #a855f788;border-color:#c79bff;color:#fff}
 .music-btn.error{border-color:#ff7a90;color:#ff7a90}
@@ -202,7 +208,8 @@ footer{border-top:1px solid #ffffff18;padding:25px 0}
 @media(max-width:640px){
   .float-card{display:none}
   .cursor-glow{display:none}
-  .music-btn{right:14px;bottom:14px;width:42px;height:42px}
+  .music-dock{right:14px;bottom:14px}
+  .music-btn{width:42px;height:42px}
   .banner-float{transform:none}
 }
 @media(prefers-reduced-motion:reduce){
