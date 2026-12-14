@@ -125,6 +125,8 @@ nav a:hover{color:#fff}
 .log-body h3{font-size:15px;margin:11px 0 10px}
 .log-tag{display:inline-block;font:9px 'DM Mono';letter-spacing:.16em;padding:3px 8px 2px;border:1px solid #b77af866;color:#c9a6ff;border-radius:2px}
 .log-tag.fix{border-color:#7ee0b866;color:#8fe6c1}
+.log-tag.wip{border-color:#ffb86b66;color:#ffc98a;background:#ffb86b14}
+.log-item.wip{border-color:#8d4de540;background:#ffffff05}
 .log-body ul{margin:0;padding-left:16px}
 .log-body li{font-size:12px;line-height:1.85;color:#968da3;margin-bottom:5px}
 .log-body li:last-child{margin-bottom:0}

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -318,9 +318,48 @@
     <section class="section-wrap section" id="updates">
       <div class="section-heading">
         <div><div class="eyebrow">10 / UPDATE LOG</div><h2>Every fix,<br><span>in one place.</span></h2></div>
-        <p>These are the changes to Fable AI. Each line is a change that shipped in the program, not a plan. Newest first.</p>
+        <p>These are the changes to Fable AI. Each line is a change in the program. The top entry is still being built, so it is not in the download yet.</p>
       </div>
       <div class="log">
+        <article class="log-item wip">
+          <div class="log-date">14 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag wip">IN PROGRESS</span>
+            <h3>Game profiles</h3>
+            <ul>
+              <li>A new Profiles page holds one profile for each game. Add a profile, name it, pick the active one, or remove it.</li>
+              <li>Pick the game from a list: CS2 / CS:GO, Valorant, Apex Legends, Overwatch 2 / CoD, Fortnite, Roblox and Rainbow Six Siege. The yaw and pitch numbers then come from that game.</li>
+              <li>Type the sensitivity number from the game settings, then set yaw scale, pitch scale, FOV scale and base FOV.</li>
+              <li>The aim loop now reads the active profile for its calibration. A fresh install starts with one profile named UNIFIED.</li>
+              <li>This is the build in progress. It is not in the download yet.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">14 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Movement page</h3>
+            <ul>
+              <li>Lock Strength X and Lock Strength Y set how hard the crosshair pulls, each on its own axis.</li>
+              <li>Aim FOV Radius gives the circle around the crosshair. The aim picks no target outside it.</li>
+              <li>A fine tuning block holds Auto Gain, Sticky Target, smoothing, Soft Landing, Dead Zone, Step Limit and Follow Mode. A new user can leave all of it alone.</li>
+              <li>Auto Gain learns how far one mouse step really turns the view, so the aim does not pass the target and swing back.</li>
+              <li>Recoil control has its own switch and strength.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">14 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Settings split into pages</h3>
+            <ul>
+              <li>The sidebar groups the settings: Aim, Vision, Interface and the rest. Each page holds one job, with a short line that says what it does.</li>
+              <li>Aim now has Target, Movement, Prediction, Assist and Profiles as separate pages, so the sliders are no longer one long list.</li>
+            </ul>
+          </div>
+        </article>
         <article class="log-item">
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
@@ -418,7 +457,7 @@
           </div>
         </article>
       </div>
-      <p class="fine-print">This log lists program changes only. If a change is not here, it is not in the build yet.</p>
+      <p class="fine-print">This log lists program changes only. An entry marked IN PROGRESS is still on the bench, and the download does not have it yet.</p>
     </section>
 
     <section class="download-section" id="download">
@@ -517,6 +556,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
