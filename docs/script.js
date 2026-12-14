@@ -37,6 +37,56 @@ if (DOWNLOAD_PAGE) {
   downloadPage.hidden = false;
 }
 
+/* Cursor glow. A small light follows the mouse and eases behind it. */
+const glow = document.querySelector('#cursorGlow');
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (glow && finePointer && !reduceMotion) {
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let x = targetX;
+  let y = targetY;
+
+  window.addEventListener('pointermove', (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    glow.classList.add('on');
+  });
+
+  const follow = () => {
+    x += (targetX - x) * 0.18;
+    y += (targetY - y) * 0.18;
+    glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    requestAnimationFrame(follow);
+  };
+  follow();
+}
+
+/* Music. The file must be next to this page, named music.mp3. */
+const audio = document.querySelector('#bgm');
+const musicBtn = document.querySelector('#musicBtn');
+
+musicBtn.addEventListener('click', async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      musicBtn.classList.add('playing');
+      musicBtn.classList.remove('error');
+      musicBtn.setAttribute('aria-label', 'Pause music');
+      musicBtn.title = 'Pause music';
+    } catch {
+      musicBtn.classList.add('error');
+      musicBtn.title = 'Add a music.mp3 file next to this page';
+    }
+  } else {
+    audio.pause();
+    musicBtn.classList.remove('playing');
+    musicBtn.setAttribute('aria-label', 'Play music');
+    musicBtn.title = 'Play music';
+  }
+});
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#nav');
 
