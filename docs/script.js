@@ -13,6 +13,51 @@ const DOWNLOAD_SIZE = "47.62 MB";
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Music. The file must be next to this page, named music.mp3. */
+const audio = document.querySelector('#bgm');
+const musicBtn = document.querySelector('#musicBtn');
+
+const setMusicState = (playing) => {
+  musicBtn.classList.toggle('playing', playing);
+  musicBtn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+  musicBtn.title = playing ? 'Pause music' : 'Play music';
+};
+
+const playMusic = async (loud) => {
+  try {
+    await audio.play();
+    setMusicState(true);
+    musicBtn.classList.remove('error');
+  } catch {
+    if (loud) {
+      musicBtn.classList.add('error');
+      musicBtn.title = 'music.mp3 is missing next to this page';
+    }
+  }
+};
+
+const stopMusic = () => {
+  audio.pause();
+  setMusicState(false);
+};
+
+/* Intro sounds. CC0 files from spritepilot.com/free-game-assets/sound-effects. */
+const sfx = {};
+const playSfx = (name, volume) => {
+  let el = sfx[name];
+  if (!el) {
+    el = new Audio('sfx/' + name + '.mp3');
+    el.preload = 'auto';
+    sfx[name] = el;
+  }
+  el.volume = volume;
+  try {
+    el.currentTime = 0;
+  } catch {}
+  const run = el.play();
+  if (run) run.catch(() => {});
+};
+
 /* Intro. Tap to enter, then a short load-up. */
 window.introReady = true;
 
@@ -97,6 +142,8 @@ if (intro) {
       document.documentElement.classList.remove('intro-on');
       intro.remove();
       startCursor();
+      // The tap was a user gesture, so the music may start now.
+      window.setTimeout(() => playMusic(false), 500);
     }, 620);
   };
 
@@ -105,6 +152,8 @@ if (intro) {
     entered = true;
     introEnter.disabled = true;
     intro.classList.add('loading');
+    playSfx('tap', 0.35);
+    window.setTimeout(() => playSfx('menu-open', 0.3), 90);
 
     if (reduceMotion) {
       introFill.style.width = '100%';
@@ -122,6 +171,7 @@ if (intro) {
       const [percent, label] = queue[i];
       introFill.style.width = percent + '%';
       introStatus.textContent = label;
+      playSfx(percent === 100 ? 'confirm' : 'select', percent === 100 ? 0.4 : 0.18);
       window.setTimeout(step, i === 0 ? 280 : 360 + Math.random() * 200);
       i += 1;
     };
@@ -161,28 +211,9 @@ if (DOWNLOAD_PAGE) {
   downloadPage.hidden = false;
 }
 
-/* Music. The file must be next to this page, named music.mp3. */
-const audio = document.querySelector('#bgm');
-const musicBtn = document.querySelector('#musicBtn');
-
-musicBtn.addEventListener('click', async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      musicBtn.classList.add('playing');
-      musicBtn.classList.remove('error');
-      musicBtn.setAttribute('aria-label', 'Pause music');
-      musicBtn.title = 'Pause music';
-    } catch {
-      musicBtn.classList.add('error');
-      musicBtn.title = 'Add a music.mp3 file next to this page';
-    }
-  } else {
-    audio.pause();
-    musicBtn.classList.remove('playing');
-    musicBtn.setAttribute('aria-label', 'Play music');
-    musicBtn.title = 'Play music';
-  }
+musicBtn.addEventListener('click', () => {
+  if (audio.paused) playMusic(true);
+  else stopMusic();
 });
 
 const toggle = document.querySelector('.menu-toggle');

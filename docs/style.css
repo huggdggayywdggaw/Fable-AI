@@ -213,7 +213,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0}
 /* star cursor */
 html.cursor-none,html.cursor-none *{cursor:none !important}
 html.intro-on,html.intro-on *{cursor:auto}
-.cursor-glow{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.7 6.1 5.9 11.3 12 12-6.1.7-11.3 5.9-12 12-.7 6.1-5.9 11.3-12 12C6.1 11.3 11.3 6.1 12 0Z' fill='%23f0e4ff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transition:opacity .3s;z-index:40;will-change:transform;transform:translate3d(-100px,-100px,0);backface-visibility:hidden}
+.cursor-glow{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:0;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.7 6.1 5.9 11.3 12 12-6.1.7-11.3 5.9-12 12-.7-6.1-5.9-11.3-12-12C6.1 11.3 11.3 6.1 12 0Z' fill='%23f0e4ff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transition:opacity .3s;z-index:40;will-change:transform;transform:translate3d(-100px,-100px,0);backface-visibility:hidden}
 .cursor-glow::before{content:"";position:absolute;inset:-22px;border-radius:50%;background:radial-gradient(circle,#c79bff59 0%,#a855f72e 42%,#a855f700 68%)}
 .cursor-glow.on{opacity:1}
 
