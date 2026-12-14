@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -51,6 +51,7 @@
       <a href="#what">Overview</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="#models">Models</a>
       <a href="#requirements">Requirements</a>
       <a href="#credits">Credits</a>
       <a class="nav-cta" href="#download">Download <span>↗</span></a>
@@ -230,10 +231,30 @@
       </div>
     </section>
 
+    <section class="section-wrap section" id="models">
+      <div class="section-heading">
+        <div><div class="eyebrow">07 / MODELS</div><h2>Model files,<br><span>from the community.</span></h2></div>
+        <p>Fable AI does not ship a model. These two pages collect detection models that other people made. Download one, then point Fable AI at the file.</p>
+      </div>
+      <div class="path-grid">
+        <a class="path-card model-card" href="https://mossymodels.com/" target="_blank" rel="noopener">
+          <span class="path-tag">MODEL LIBRARY</span>
+          <h3>mossymodels.com <span class="model-arrow">↗</span></h3>
+          <p>Browse the site and download the model file that fits your game. The site opens in a new tab.</p>
+        </a>
+        <a class="path-card model-card" href="https://models.whoswhip.dev/" target="_blank" rel="noopener">
+          <span class="path-tag">MODEL LIBRARY</span>
+          <h3>models.whoswhip.dev <span class="model-arrow">↗</span></h3>
+          <p>A second collection of models. Check the class IDs and the file format before you load it.</p>
+        </a>
+      </div>
+      <p class="concept-note">Put the file in the <code>models</code> folder, then select it on the Model page of the overlay. The class IDs for body and head in <code>config.ini</code> must match the model. These pages belong to other people: read their licence and notes, and run only files you trust.</p>
+    </section>
+
     <section class="download-section" id="download">
       <div class="section-wrap download-inner">
         <div>
-          <div class="eyebrow">07 / DOWNLOAD</div>
+          <div class="eyebrow">08 / DOWNLOAD</div>
           <h2>Get the<br><span>latest build.</span></h2>
           <p>The build comes from our own download server. The zip holds the program and its DLLs. Check the SHA-256 in the notes before you run it, and read the install steps first.</p>
           <p class="repo-warning" hidden>Set your repository name in <code>script.js</code> before you publish this page.</p>
@@ -253,7 +274,7 @@
     </section>
 
     <section class="section-wrap section legal" id="legal">
-      <div class="eyebrow">08 / THE FINE PRINT</div>
+      <div class="eyebrow">09 / THE FINE PRINT</div>
       <h2>Policies &amp; <span>terms.</span></h2>
       <div class="legal-grid">
         <article>
@@ -285,7 +306,7 @@
 
     <section class="section-wrap section credits" id="credits">
       <div class="section-heading">
-        <div><div class="eyebrow">09 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
+        <div><div class="eyebrow">10 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
         <p>Fable AI is designed, built and run by one person. The program, the model work and this page are all his.</p>
       </div>
       <div class="credits-grid">
@@ -326,6 +347,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
