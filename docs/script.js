@@ -1,30 +1,14 @@
-// 1. Your GitHub repository, as "user/repo". Used for the source link.
-const REPO = "huggdggayywdggaw/Fable-AI";
-
-// 2. External download link: the full https URL of the zip file.
-// This is NOT a GitHub release link. Example:
-// const DOWNLOAD_URL = "https://dl.example.com/FableAI-0.9.0-win64.zip";
+// Download link: the full https URL of the zip file.
+// This is NOT a GitHub link.
 const DOWNLOAD_URL = "https://www.mediafire.com/file/ht6yp4yf3eb7bx4/Fable+AI+v1.zip/file";
 
-// 3. Optional page or folder with all versions. Leave "" to hide the button.
+// Optional page or folder with all versions. Leave "" to hide the button.
 const DOWNLOAD_PAGE = "";
 
-// 4. What the download card shows.
+// What the download card shows.
 const DOWNLOAD_FILE = "Fable AI v1.zip";
 const DOWNLOAD_VERSION = "v1";
 const DOWNLOAD_SIZE = "47.62 MB";
-
-const sourceUrl = `https://github.com/${REPO}/`;
-
-document.querySelectorAll('[data-repo="source"]').forEach((link) => {
-  link.href = sourceUrl;
-});
-
-if (REPO.startsWith('OWNER/')) {
-  document.querySelectorAll('.repo-warning:not(#downloadWarning)').forEach((note) => {
-    note.hidden = false;
-  });
-}
 
 const downloadBtn = document.querySelector('#downloadBtn');
 const downloadPage = document.querySelector('#downloadPage');
