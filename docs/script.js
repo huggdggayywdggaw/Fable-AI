@@ -68,7 +68,7 @@ const introEnter = document.querySelector('#introEnter');
 
 const startCursor = () => {
   const glow = document.querySelector('#cursorGlow');
-  if (!glow || !finePointer || reduceMotion) return;
+  if (!glow || !finePointer) return;
 
   document.documentElement.classList.add('cursor-none');
 
