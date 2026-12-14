@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -53,6 +53,7 @@
       <a href="#how">How it works</a>
       <a href="#models">Models</a>
       <a href="#hardware">Hardware</a>
+      <a href="#firmware">Firmware</a>
       <a href="#requirements">Requirements</a>
       <a href="#credits">Credits</a>
       <a class="nav-cta" href="#download">Download <span>↗</span></a>
@@ -289,10 +290,34 @@
       <p class="fine-print">The links and the pictures come from the sellers. Fable AI is not affiliated with them, and does not sell these boards. Price, stock and shipping are the seller's. You can use Fable AI without a board.</p>
     </section>
 
+    <section class="section-wrap section" id="firmware">
+      <div class="section-heading">
+        <div><div class="eyebrow">09 / FIRMWARE</div><h2>Firmware,<br><span>ready to flash.</span></h2></div>
+        <p>These are the board firmware files for Fable AI. They are free. More files go in this section as they are built.</p>
+      </div>
+      <div class="fw-grid">
+        <article class="fw-card">
+          <span class="path-tag">RP2350 · .UF2</span>
+          <h3>Pico 2 Aimbot Firmware</h3>
+          <p>Firmware for the Raspberry Pi Pico 2 (RP2350). It works with Fable AI in all games. After the flash, the board shows up as a USB serial device.</p>
+          <div class="fw-meta"><span>PICO 2 / RP2350</span><span>FREE · 236 KB</span></div>
+          <a class="button primary fw-dl" href="firmware/pico-2-aimbot-firmware.uf2" download="Pico 2 Aimbot Firmware.uf2">Download .uf2 <span>↓</span></a>
+        </article>
+        <article class="fw-card">
+          <span class="path-tag">RP2350 · .UF2</span>
+          <h3>G Pro Wireless Aimbot Firmware</h3>
+          <p>A second RP2350 build for a G Pro Wireless mouse setup. Flash it the same way as the Pico 2 file, then pick the board on the Input page.</p>
+          <div class="fw-meta"><span>G PRO WIRELESS</span><span>FREE · 245 KB</span></div>
+          <a class="button primary fw-dl" href="firmware/gpro-wireless-aimbot-firmware.uf2" download="Gpro Wireless aimbot firmware.uf2">Download .uf2 <span>↓</span></a>
+        </article>
+      </div>
+      <p class="fine-print">To flash: hold the BOOTSEL button, plug the board into USB, then copy the .uf2 file to the drive that appears. The board restarts and is ready. In Fable AI set Mouse input to RP2350, port to the USB Serial Device (usually COM3), and baud rate to 921600. Turn RP2350 17-bit Mouse and RP2350 Enable Keys off. These files are free to use. Do not sell them or post them as your own.</p>
+    </section>
+
     <section class="download-section" id="download">
       <div class="section-wrap download-inner">
         <div>
-          <div class="eyebrow">09 / DOWNLOAD</div>
+          <div class="eyebrow">10 / DOWNLOAD</div>
           <h2>Get the<br><span>latest build.</span></h2>
           <p>The build comes from our own download server. The zip holds the program and its DLLs. Check the SHA-256 in the notes before you run it, and read the install steps first.</p>
           <p class="repo-warning" hidden>Set your repository name in <code>script.js</code> before you publish this page.</p>
@@ -312,7 +337,7 @@
     </section>
 
     <section class="section-wrap section legal" id="legal">
-      <div class="eyebrow">10 / THE FINE PRINT</div>
+      <div class="eyebrow">11 / THE FINE PRINT</div>
       <h2>Policies &amp; <span>terms.</span></h2>
       <div class="legal-grid">
         <article>
@@ -344,7 +369,7 @@
 
     <section class="section-wrap section credits" id="credits">
       <div class="section-heading">
-        <div><div class="eyebrow">11 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
+        <div><div class="eyebrow">12 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
         <p>Fable AI is designed, built and run by one person. The program, the model work and this page are all his.</p>
       </div>
       <div class="credits-grid">
@@ -385,6 +410,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

@@ -109,6 +109,15 @@ nav a:hover{color:#fff}
 .hw-buy{font:9px 'DM Mono';letter-spacing:.14em;color:#c79bff;text-transform:uppercase}
 .hw-card:hover .hw-buy{color:#fff}
 
+/* firmware */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fw-card{display:flex;flex-direction:column;border:1px solid #ffffff17;background:linear-gradient(145deg,#171020,#0e0b16);padding:24px 22px;transition:border-color .25s,transform .25s}
+.fw-card:hover{border-color:#b77af899;transform:translateY(-3px)}
+.fw-card h3{font-size:16px;margin:10px 0 10px}
+.fw-card p{font-size:12px;line-height:1.85;color:#968da3;margin:0 0 18px}
+.fw-meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff14;padding-top:14px;margin-bottom:18px;font:9px 'DM Mono';letter-spacing:.12em;color:#736a80}
+.fw-dl{width:100%;margin-top:auto;justify-content:space-between}
+
 /* requirements */
 .requirements{border-top:1px solid #ffffff24}
 .req-row{display:flex;justify-content:space-between;gap:20px;padding:18px 5px;border-bottom:1px solid #ffffff18;font-size:12px}
@@ -169,7 +178,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0}
   .hero-art{height:300px}
   .hero-panel{left:14px;right:14px;bottom:14px;font-size:8px}
   .art-top{font-size:8px;left:14px;right:14px}
-  .feature-grid,.steps,.legal-grid,.path-grid,.hardware-grid{grid-template-columns:1fr}
+  .feature-grid,.steps,.legal-grid,.path-grid,.hardware-grid,.fw-grid{grid-template-columns:1fr}
   .feature-card{min-height:0}
   .section,.dark-section{padding-top:75px;padding-bottom:75px}
   .req-row{font-size:11px;flex-direction:column;gap:6px}
