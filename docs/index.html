@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Fable AI is a Windows AI vision assistant: it reads your screen, finds targets with an AI model, and moves your mouse through the input device you choose.">
+  <title>Fable AI — AI vision assist for Windows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13.6 2 5 13.2h5.2L9.4 22 19 10.4h-5.6L13.6 2Z"/></svg>
+      </span>
+      <span>FABLE<span class="brand-ai"> AI</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#what">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#requirements">Requirements</a>
+      <a class="nav-cta" href="#download">Download <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> WINDOWS AI VISION ASSIST · EARLY BUILD</div>
+        <h1>See the target.<br><span>Make the move.</span></h1>
+        <p class="lead">Fable AI is a desktop program for Windows. It captures your screen, finds targets with an AI model, and moves your mouse through the input device you select. You tune the detection, the aim curve, and the output in one overlay.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#download">Get Fable AI <span>↓</span></a>
+          <a class="button ghost" data-repo="source" href="#">View the source</a>
+        </div>
+        <div class="hero-meta">
+          <span><b class="pulse"></b> WINDOWS 10 / 11 · X64</span>
+          <span>C++ · ONNX / TENSORRT · IMGUI</span>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Fable AI artwork: a purple crystal lightning bolt in a dark field">
+        <div class="hero-shade"></div>
+        <div class="art-top">
+          <span>FABLE / BUILD</span>
+          <span>CAPTURE → DETECT → MOVE</span>
+        </div>
+        <div class="hero-panel">
+          <div><span class="panel-dot"></span>PIPELINE <strong>READY</strong></div>
+          <div><span>MODEL</span><strong>ONNX / ENGINE</strong></div>
+          <div><span>BACKEND</span><strong>TRT · DML · CPU</strong></div>
+          <div><span>INPUT</span><strong>10 DEVICES</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-hidden="true">
+      <div>CAPTURE <b>◆</b> DETECT <b>◆</b> PREDICT <b>◆</b> MOVE <b>◆</b> OVERLAY <b>◆</b> TUNE <b>◆</b> CAPTURE <b>◆</b> DETECT <b>◆</b> PREDICT <b>◆</b> MOVE <b>◆</b></div>
+    </section>
+
+    <section class="section-wrap section" id="what">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / OVERVIEW</div><h2>One pipeline.<br><span>Full control.</span></h2></div>
+        <p>Fable AI is not a chat assistant. It is a vision and input pipeline for games and aim trainers, built from C++ source.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Every frame follows the same path: a capture source grabs the screen area, an object detection model finds the boxes, the program picks the target inside your field of view, a motion filter estimates where the target will be, and the mouse loop sends the correction through the device you chose.</p>
+          <p>Each stage is a setting. You can change the capture method, swap the model file, change the inference backend, filter by class, edit the speed curve, or turn the whole aim loop off and keep only the overlay.</p>
+          <p class="about-note">Fable AI runs on your machine. It has no accounts and no cloud service. The model files, settings, and collected frames stay in local folders.</p>
+        </div>
+        <ul class="fact-list">
+          <li><b>C++ / Win32</b><span>Native Windows program, no browser engine</span></li>
+          <li><b>3 backends</b><span>TensorRT, DirectML, CPU</span></li>
+          <li><b>4 captures</b><span>Desktop Duplication, WinRT, virtual camera, UDP</span></li>
+          <li><b>10 inputs</b><span>Win32, GHUB, Razer, Arduino, RP2350, Teensy, KMBox, MAKCU</span></li>
+          <li><b>1 config file</b><span>Plain-text <code>config.ini</code>, editable by hand</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="features">
+      <div class="section-wrap">
+        <div class="eyebrow">02 / FEATURES</div>
+        <h2>What is inside<br><span>the build.</span></h2>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">◉</div>
+            <h3>Four capture sources</h3>
+            <p>Desktop Duplication API, Windows Graphics Capture (WinRT), a virtual camera, or a UDP frame stream. Pick a monitor or a window, set 160, 320, or 640 px detection size, and cap the capture rate.</p>
+            <span class="card-index">01 — CAPTURE</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">✳</div>
+            <h3>Model-agnostic detection</h3>
+            <p>Load any <code>.onnx</code> or <code>.engine</code> file from the <code>models</code> folder. Set confidence, NMS overlap, max boxes, and the class IDs for body and head. Export ONNX to a TensorRT engine from the overlay.</p>
+            <span class="card-index">02 — DETECTION</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⌁</div>
+            <h3>Motion prediction</h3>
+            <p>A Kalman filter estimates target velocity and projects future positions. Delay compensation and an extra look-ahead in milliseconds let you tune how early the crosshair leads a moving target.</p>
+            <span class="card-index">03 — PREDICTION</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⌘</div>
+            <h3>Ten mouse outputs</h3>
+            <p>Win32 SendInput, Logitech GHUB, Razer, Arduino, RP2350, Teensy 4.1 serial and RawHID, KMBox Net, KMBox A, and MAKCU. Hardware bridges appear to the system as a real mouse.</p>
+            <span class="card-index">04 — INPUT</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">◈</div>
+            <h3>Live tuning overlay</h3>
+            <p>A 12-page ImGui menu with capture, model, depth, target, movement, assist, profiles, menu style, overlay, music, performance, and controls. Press Home. Change a value, save, and it applies at once.</p>
+            <span class="card-index">05 — CONTROL</span>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">◫</div>
+            <h3>Depth and data tools</h3>
+            <p>Depth Anything V2 gives a depth map, a near-field mask, and a debug view. A frame collector saves screenshots with optional auto-labelled boxes, so you can build your own detection model.</p>
+            <span class="card-index">06 — EXTRAS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section" id="how">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / HOW IT WORKS</div><h2>Six stages,<br><span>one loop.</span></h2></div>
+        <p>The loop runs many times per second. You control the settings at every stage, and you can pause it at any time with F3.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><div><h3>Capture</h3><p>One source grabs the screen at your detection size and frame rate.</p></div></div>
+        <div class="step"><b>02</b><div><h3>Detect</h3><p>The AI model returns boxes and classes. A confidence limit removes weak hits.</p></div></div>
+        <div class="step"><b>03</b><div><h3>Select</h3><p>The nearest box inside the FOV circle becomes the target. Body or head, by your class IDs.</p></div></div>
+        <div class="step"><b>04</b><div><h3>Predict</h3><p>The Kalman filter estimates motion and the next positions of the target.</p></div></div>
+        <div class="step"><b>05</b><div><h3>Move</h3><p>Pixels become device counts. The speed curve and prediction shape the movement.</p></div></div>
+        <div class="step"><b>06</b><div><h3>Show</h3><p>The overlay draws boxes, the FOV circle, and the prediction trail, if you enable it.</p></div></div>
+      </div>
+      <p class="concept-note">Fable AI aims only when you hold the aim button. Auto-fire is a separate, off-by-default option. Nothing is installed or started with Windows, and the program stops with F2.</p>
+    </section>
+
+    <section class="section-wrap section" id="input">
+      <div class="section-heading">
+        <div><div class="eyebrow">04 / INPUT PATH</div><h2>Where the<br><span>movement goes.</span></h2></div>
+        <p>Fable AI can move the mouse in two ways. The path you choose changes what the game and its anti-cheat can see.</p>
+      </div>
+      <div class="path-grid">
+        <article class="path-card">
+          <span class="path-tag">SOFTWARE PATH</span>
+          <h3>Win32, GHUB, Razer</h3>
+          <p>The program asks the Windows input stack or the mouse driver to move the pointer. The movement starts and ends inside your PC.</p>
+        </article>
+        <article class="path-card">
+          <span class="path-tag">HARDWARE PATH</span>
+          <h3>Arduino, RP2350, Teensy, KMBox, MAKCU</h3>
+          <p>The program sends a short serial or USB packet. A separate board sends the final mouse report, so the game gets input from a second, real HID device.</p>
+        </article>
+      </div>
+      <p class="concept-note">The hardware path removes one detection signal: there is no software mouse injection inside the game. It does not hide the program, its window, its capture calls, the board's device ID, or your in-game statistics. Anti-cheat tools look at all of these, and their methods change. No build can promise that an account is safe.</p>
+    </section>
+
+    <section class="section dark-section" id="requirements">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">05 / REQUIREMENTS</div><h2>PC <span>requirements.</span></h2></div>
+          <p>These values come from the current source tree and default <code>config.ini</code>. They describe what the code needs, not a benchmark.</p>
+        </div>
+        <div class="requirements">
+          <div class="req-row"><span>Operating system</span><strong>Windows 10 or 11, 64-bit</strong></div>
+          <div class="req-row"><span>Graphics — CUDA build</span><strong>NVIDIA GPU · CUDA 13.1 · TensorRT</strong></div>
+          <div class="req-row"><span>Graphics — DirectML build</span><strong>Any DirectX 12 GPU · ONNX Runtime 1.22</strong></div>
+          <div class="req-row"><span>Default GPU memory reserve</span><strong>2048 MB</strong></div>
+          <div class="req-row"><span>Default RAM reserve</span><strong>2048 MB</strong></div>
+          <div class="req-row"><span>Default CPU core reserve</span><strong>4 cores</strong></div>
+          <div class="req-row"><span>Disk</span><strong>Program, <code>models</code>, and <code>depth_models</code> folders</strong></div>
+          <div class="req-row"><span>Build from source</span><strong>Visual Studio (v145 toolset) · Windows SDK 10.0.26100 · CUDA 13.1 for the CUDA target</strong></div>
+          <div class="req-row"><span>Optional hardware</span><strong>Arduino, RP2350, Teensy 4.1, KMBox Net/A, or MAKCU</strong></div>
+        </div>
+        <p class="fine-print">Fable AI reserves 4 CPU cores, 2 GB of RAM, and 2 GB of VRAM while it runs. You can lower these in <code>config.ini</code>. No official minimum CPU or measured FPS table exists yet.</p>
+      </div>
+    </section>
+
+    <section class="section-wrap section" id="hotkeys">
+      <div class="section-heading">
+        <div><div class="eyebrow">06 / DEFAULT HOTKEYS</div><h2>Keys you will<br><span>use most.</span></h2></div>
+        <p>Every key is rebindable in the Controls page or in <code>config.ini</code>. These are the default values.</p>
+      </div>
+      <div class="keys">
+        <div class="key-row"><kbd>Right mouse</kbd><span>Aim assist on / off (hold)</span></div>
+        <div class="key-row"><kbd>Home</kbd><span>Open the tuning overlay</span></div>
+        <div class="key-row"><kbd>F3</kbd><span>Pause or resume detection</span></div>
+        <div class="key-row"><kbd>F4</kbd><span>Reload settings from <code>config.ini</code></span></div>
+        <div class="key-row"><kbd>F2</kbd><span>Exit the program</span></div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="section-wrap download-inner">
+        <div>
+          <div class="eyebrow">07 / DOWNLOAD</div>
+          <h2>Get the<br><span>latest build.</span></h2>
+          <p>The build comes from our own download server, not from GitHub. The zip holds the program and its DLLs. Check the SHA-256 in the notes before you run it, and read the install steps first.</p>
+          <p class="repo-warning" hidden>Set your repository name in <code>script.js</code> before you publish this page.</p>
+          <p class="repo-warning" id="downloadWarning" hidden>Set <code>DOWNLOAD_URL</code> in <code>script.js</code> to your external file link.</p>
+        </div>
+        <div class="download-card">
+          <div class="download-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13.6 2 5 13.2h5.2L9.4 22 19 10.4h-5.6L13.6 2Z"/></svg>
+          </div>
+          <h3>Fable AI for Windows</h3>
+          <p><span id="dlFile">Fable AI v1.zip</span> · <span id="dlVersion">v1</span> · <span id="dlSize">47.62 MB</span></p>
+          <a class="button primary" id="downloadBtn" href="#">Download for Windows <span>↓</span></a>
+          <a class="button ghost small" id="downloadPage" href="#" hidden>All versions</a>
+          <small>The link opens our MediaFire page. Press the download button there. The zip holds the executable, the DLLs, and a default <code>config.ini</code>. Put your model file in <code>models</code> before the first run. Windows SmartScreen will warn about an unsigned program.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section legal" id="legal">
+      <div class="eyebrow">08 / THE FINE PRINT</div>
+      <h2>Policies &amp; <span>terms.</span></h2>
+      <div class="legal-grid">
+        <article>
+          <h3>Terms of Use</h3>
+          <p>Fable AI is provided as-is, without warranty. You download and run it at your own risk. It is aim assistance software: it moves your mouse to a target on screen. Use it only where the rules allow it — single-player games, aim trainers, or your own test setup.</p>
+        </article>
+        <article>
+          <h3>Risk of bans</h3>
+          <p>Most online games forbid aim assistance. Using Fable AI in those games can break their terms and lead to an account or hardware ban. You accept that risk. Fable AI makes no promise that it is allowed, safe, or undetected in any game.</p>
+        </article>
+        <article>
+          <h3>Privacy</h3>
+          <p>The program has no accounts and no telemetry. Captured frames go to the model in memory; collected screenshots, model files, and <code>config.ini</code> stay in local folders you choose. This website is static and uses Google Fonts. It has no analytics or forms.</p>
+        </article>
+        <article>
+          <h3>Acceptable Use</h3>
+          <p>Do not use Fable AI to break a game's terms, to harass other players, or in any illegal activity. You are responsible for the software you run next to it and for the settings you choose. Hardware input bridges are your own responsibility.</p>
+        </article>
+        <article>
+          <h3>Disclaimer</h3>
+          <p>Fable AI is an independent project. It is not affiliated with, endorsed by, or sponsored by any game studio, anti-cheat vendor, or hardware maker. Product names are used only to describe compatibility.</p>
+        </article>
+        <article>
+          <h3>Licence</h3>
+          <p>The source is published on GitHub. Check the repository for its licence before you copy, change, or redistribute the code or the model files. Model files may have their own licence terms.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section-wrap footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13.6 2 5 13.2h5.2L9.4 22 19 10.4h-5.6L13.6 2Z"/></svg>
+        </span>
+        <span>FABLE<span class="brand-ai"> AI</span></span>
+      </a>
+      <span>AN EARLY BUILD.</span>
+      <span>© <span id="year"></span> FABLE AI</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
