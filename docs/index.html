@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -318,23 +318,18 @@
     <section class="section-wrap section" id="updates">
       <div class="section-heading">
         <div><div class="eyebrow">10 / UPDATE LOG</div><h2>Every fix,<br><span>in one place.</span></h2></div>
-        <p>These are the changes to the program and to this site. Each line is a change that shipped, not a plan. Newest first.</p>
+        <p>These are the changes to Fable AI. Each line is a change that shipped in the program, not a plan. Newest first.</p>
       </div>
       <div class="log">
         <article class="log-item">
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
-            <span class="log-tag build">BUILD</span>
-            <h3>What is in the program now</h3>
+            <span class="log-tag fix">FIX</span>
+            <h3>Aim sits still on the target</h3>
             <ul>
-              <li>RP2350 input: the board sends the final mouse report. The build has a 16-bit mouse option and a key passthrough option.</li>
-              <li>MAKCU input: the board's own buttons can act as the aim and shoot keys, read from the device.</li>
-              <li>Aim: a lock band stops the small shake when the crosshair sits on the box. Follow mode walks onto the target for third-person games.</li>
-              <li>Discord rich presence: connects in the background, shows the current activity, and reconnects by itself.</li>
-              <li>Apple Music tile: reads the now-playing song through the Windows media session, with no account and no web request, and keeps the album art.</li>
-              <li>FPS watermark: its own overlay window, so it works with the game overlay off.</li>
-              <li>Menu: glass, blur, glow, a snow effect, a background image, and one accent colour that recolours every control.</li>
-              <li>Depth: a near-field mask with hold frames and a debug view. Frames can be saved with boxes for your own model.</li>
+              <li>Added a lock band. Near the target the aim sends no correction, which stops the small shake around the box.</li>
+              <li>Added follow mode for third-person games. Each step moves a set part of the gap, with a step cap, so the camera walks onto the target instead of snapping to it.</li>
+              <li>Smoothing, Kalman prediction and delay compensation stayed as options next to it.</li>
             </ul>
           </div>
         </article>
@@ -342,23 +337,11 @@
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
             <span class="log-tag new">NEW</span>
-            <h3>Firmware tab with free .uf2 downloads</h3>
+            <h3>FPS watermark in its own window</h3>
             <ul>
-              <li>Added a Firmware tab and a section with two flash files: Pico 2 (RP2350) and G Pro Wireless.</li>
-              <li>Both files download from this site. No account, no link shortener, no payment.</li>
-              <li>Added the flash steps: hold BOOTSEL, copy the file, then set the port, 921600 baud, 17-bit mouse off and keys off in Fable AI.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="log-item">
-          <div class="log-date">14 DEC 2026</div>
-          <div class="log-body">
-            <span class="log-tag fix">FIX</span>
-            <h3>Hardware photos crop and load</h3>
-            <ul>
-              <li>All three board photos now sit in one 4:3 frame, so the cards line up and no picture is cut off.</li>
-              <li>The photos load at once instead of waiting, so a card is never blank.</li>
-              <li>Bumped the style version, so browsers fetch the new file instead of the old one from the cache.</li>
+              <li>The watermark now has a separate overlay window, so it works with the game overlay off.</li>
+              <li>It shows the capture FPS and the mouse input method.</li>
+              <li>Pick the corner and the text size in the menu.</li>
             </ul>
           </div>
         </article>
@@ -366,37 +349,35 @@
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
             <span class="log-tag new">NEW</span>
-            <h3>Hardware and model sections</h3>
+            <h3>Discord rich presence</h3>
             <ul>
-              <li>Added cards for the three boards Fable AI can drive: MAKCU, RP2350 and Teensy 4.1. Each card opens the seller's page.</li>
-              <li>Added two model libraries: mossymodels.com and models.whoswhip.dev.</li>
-              <li>The pages are marked as other people's work, with their own licence terms.</li>
+              <li>The program connects to the local Discord client in the background, so the presence is up without a click.</li>
+              <li>Set the activity lines, the two images, the elapsed time and up to two buttons in the menu.</li>
+              <li>If Discord closes or is off, the worker retries on its own and shows the last error.</li>
             </ul>
           </div>
         </article>
         <article class="log-item">
-          <div class="log-date">13 DEC 2026</div>
+          <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
             <span class="log-tag fix">FIX</span>
-            <h3>Star cursor and intro screen</h3>
+            <h3>Menu reads as one panel</h3>
             <ul>
-              <li>Fixed the broken star cursor path, so the sparkle has a clean shape.</li>
-              <li>Removed the cursor jitter. The glow now follows the pointer in one smooth move.</li>
-              <li>The cursor also shows when Windows animations are turned off.</li>
-              <li>The intro is a tap-to-enter load-up screen with a progress bar, a status line and sounds.</li>
-              <li>Added the CC0 intro sounds: tap, select, menu open and confirm.</li>
+              <li>Rows now have one faint fill, a hover tint and a thin divider, so a stack of settings reads as one card instead of loose bars.</li>
+              <li>One accent colour recolours buttons, sliders, cards, borders and the sidebar mark.</li>
+              <li>Glass, blur, glow, snow, a background image, corner radius and shadow are settings.</li>
             </ul>
           </div>
         </article>
         <article class="log-item">
-          <div class="log-date">13 DEC 2026</div>
+          <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
-            <span class="log-tag fix">FIX</span>
-            <h3>Music controls</h3>
+            <span class="log-tag new">NEW</span>
+            <h3>Input page for each device</h3>
             <ul>
-              <li>Added the site music track and a dock button that starts and stops it.</li>
-              <li>The button now toggles both ways. The old build could start the music but not stop it cleanly.</li>
-              <li>Added a volume slider that opens when you hover the button, and the browser remembers the level.</li>
+              <li>The Input page gives each device its own controls: port, baud rate, mouse precision and key passthrough.</li>
+              <li>Covered: Win32, GHUB, Razer, Arduino, RP2350, Teensy 4.1 serial and RawHID, KMBox Net, KMBox A and MAKCU.</li>
+              <li>MAKCU board buttons can act as the aim and shoot keys.</li>
             </ul>
           </div>
         </article>
@@ -404,17 +385,40 @@
           <div class="log-date">13 DEC 2026</div>
           <div class="log-body">
             <span class="log-tag new">NEW</span>
-            <h3>First live build of the site</h3>
+            <h3>RP2350 board input</h3>
             <ul>
-              <li>Published the page with overview, features, how it works, input path, requirements, hotkeys, download, terms and credits.</li>
-              <li>Added credit to pzml, a Discord button, the banner art and motion on the cards.</li>
-              <li>The download moved to an external MediaFire link. Removed the GitHub source link and the setup guide from the page.</li>
-              <li>Set up the GitHub Pages workflow, so a push to <code>main</code> publishes the site.</li>
+              <li>Added RP2350 as a mouse output. The board gets a short serial packet and sends the final mouse report itself.</li>
+              <li>Set the USB serial port and the baud rate in the menu.</li>
+              <li>The board reports its own button state, so a physical button can drive aim or shoot.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">13 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Apple Music tile</h3>
+            <ul>
+              <li>The overlay reads the now-playing song through the Windows media session. No Apple account and no web request.</li>
+              <li>Shows the title and the artist, with a progress bar that runs between samples.</li>
+              <li>Keeps the album art, so the picture is read once per song.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">13 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Model and capture controls</h3>
+            <ul>
+              <li>Load a .onnx or .engine file, then set confidence, NMS overlap, max boxes and the class IDs for body and head.</li>
+              <li>Export an ONNX model to a TensorRT engine from the overlay, with a progress panel.</li>
+              <li>Capture from Desktop Duplication, WinRT, a virtual camera or a UDP stream.</li>
             </ul>
           </div>
         </article>
       </div>
-      <p class="fine-print">The site lines come from the page history. The program lines list what the current build does. If a change is not here, it is not in the build yet.</p>
+      <p class="fine-print">This log lists program changes only. If a change is not here, it is not in the build yet.</p>
     </section>
 
     <section class="download-section" id="download">
@@ -513,6 +517,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
