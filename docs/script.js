@@ -10,6 +10,130 @@ const DOWNLOAD_FILE = "Fable AI v1.zip";
 const DOWNLOAD_VERSION = "v1";
 const DOWNLOAD_SIZE = "47.62 MB";
 
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Intro. Tap to enter, then a short load-up. */
+window.introReady = true;
+
+const intro = document.querySelector('#intro');
+const introFill = document.querySelector('#introFill');
+const introStatus = document.querySelector('#introStatus');
+const introEnter = document.querySelector('#introEnter');
+
+const startCursor = () => {
+  const glow = document.querySelector('#cursorGlow');
+  if (!glow || !finePointer || reduceMotion) return;
+
+  document.documentElement.classList.add('cursor-none');
+
+  // Whole pixels stop the star from shimmering on scaled displays.
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const snap = (value) => Math.round(value * dpr) / dpr;
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let x = targetX;
+  let y = targetY;
+  let scale = 1;
+  let hot = false;
+  let pressed = false;
+
+  window.addEventListener('pointermove', (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    glow.classList.add('on');
+  }, { passive: true });
+
+  document.addEventListener('pointerover', (event) => {
+    hot = event.target instanceof Element && !!event.target.closest('a, button');
+  });
+
+  window.addEventListener('pointerdown', () => {
+    pressed = true;
+  }, true);
+
+  window.addEventListener('pointerup', () => {
+    pressed = false;
+  }, true);
+
+  window.addEventListener('pointercancel', () => {
+    pressed = false;
+  }, true);
+
+  document.documentElement.addEventListener('mouseleave', () => glow.classList.remove('on'));
+  window.addEventListener('blur', () => {
+    pressed = false;
+    glow.classList.remove('on');
+  });
+
+  const follow = () => {
+    x += (targetX - x) * 0.35;
+    y += (targetY - y) * 0.35;
+
+    // One transform does the position and the size. No CSS transition fights it.
+    const want = pressed ? 0.82 : hot ? 1.35 : 1;
+    scale += (want - scale) * 0.25;
+
+    glow.style.transform = `translate3d(${snap(x)}px,${snap(y)}px,0) scale(${scale.toFixed(3)})`;
+    requestAnimationFrame(follow);
+  };
+  follow();
+};
+
+if (intro) {
+  const queue = [
+    [14, 'mounting modules'],
+    [42, 'reading input path'],
+    [68, 'checking overlay hooks'],
+    [88, 'warming the viewport'],
+    [100, 'ready']
+  ];
+  let entered = false;
+
+  const finish = () => {
+    intro.classList.add('out');
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('intro-on');
+      intro.remove();
+      startCursor();
+    }, 620);
+  };
+
+  const enter = () => {
+    if (entered) return;
+    entered = true;
+    introEnter.disabled = true;
+    intro.classList.add('loading');
+
+    if (reduceMotion) {
+      introFill.style.width = '100%';
+      introStatus.textContent = 'ready';
+      finish();
+      return;
+    }
+
+    let i = 0;
+    const step = () => {
+      if (i >= queue.length) {
+        window.setTimeout(finish, 240);
+        return;
+      }
+      const [percent, label] = queue[i];
+      introFill.style.width = percent + '%';
+      introStatus.textContent = label;
+      window.setTimeout(step, i === 0 ? 280 : 360 + Math.random() * 200);
+      i += 1;
+    };
+    step();
+  };
+
+  introEnter.addEventListener('click', enter);
+  intro.addEventListener('click', enter);
+  document.addEventListener('keydown', enter);
+  introEnter.focus({ preventScroll: true });
+}
+
 const downloadBtn = document.querySelector('#downloadBtn');
 const downloadPage = document.querySelector('#downloadPage');
 const downloadWarning = document.querySelector('#downloadWarning');
@@ -35,42 +159,6 @@ if (DOWNLOAD_PAGE) {
   downloadPage.target = '_blank';
   downloadPage.rel = 'noopener';
   downloadPage.hidden = false;
-}
-
-/* Cursor glow. A small light follows the mouse and eases behind it. */
-const glow = document.querySelector('#cursorGlow');
-const finePointer = window.matchMedia('(pointer: fine)').matches;
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-if (glow && finePointer && !reduceMotion) {
-  document.documentElement.classList.add('cursor-none');
-
-  let targetX = window.innerWidth / 2;
-  let targetY = window.innerHeight / 2;
-  let x = targetX;
-  let y = targetY;
-
-  window.addEventListener('pointermove', (event) => {
-    targetX = event.clientX;
-    targetY = event.clientY;
-    glow.classList.add('on');
-  });
-
-  document.addEventListener('pointerover', (event) => {
-    const hot = event.target instanceof Element && !!event.target.closest('a, button');
-    glow.classList.toggle('hot', hot);
-  });
-
-  window.addEventListener('pointerdown', () => glow.classList.add('click'));
-  window.addEventListener('pointerup', () => glow.classList.remove('click'));
-
-  const follow = () => {
-    x += (targetX - x) * 0.22;
-    y += (targetY - y) * 0.22;
-    glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    requestAnimationFrame(follow);
-  };
-  follow();
 }
 
 /* Music. The file must be next to this page, named music.mp3. */
@@ -113,3 +201,6 @@ document.querySelectorAll('#nav a').forEach((link) => {
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Pages opened with no intro (file:// guard or a removed node) still get the star.
+if (!intro) startCursor();

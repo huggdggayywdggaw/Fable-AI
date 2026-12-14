@@ -11,9 +11,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add('intro-on');
+    setTimeout(function () {
+      if (!window.introReady) {
+        var el = document.getElementById('intro');
+        if (el) el.remove();
+        document.documentElement.classList.remove('intro-on');
+      }
+    }, 10000);
+  </script>
 </head>
 <body>
   <div class="noise"></div>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Fable AI loading screen">
+    <div class="intro-scan" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <div class="intro-star" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 0c.7 6.1 5.9 11.3 12 12-6.1.7-11.3 5.9-12 12-.7-6.1-5.9-11.3-12-12C6.1 11.3 11.3 6.1 12 0Z"/></svg>
+      </div>
+      <p class="intro-kicker">System online</p>
+      <p class="intro-title">FABLE<span>AI</span></p>
+      <div class="intro-bar" aria-hidden="true"><i id="introFill"></i></div>
+      <p class="intro-status" id="introStatus">awaiting entry</p>
+      <button class="intro-enter" id="introEnter" type="button">Tap to enter</button>
+      <p class="intro-hint">click, tap or press any key</p>
+    </div>
+  </div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#home">
