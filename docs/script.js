@@ -17,10 +17,15 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const audio = document.querySelector('#bgm');
 const musicBtn = document.querySelector('#musicBtn');
 
+let musicOn = false;
+
 const setMusicState = (playing) => {
+  musicOn = playing;
   musicBtn.classList.toggle('playing', playing);
+  musicBtn.setAttribute('aria-pressed', String(playing));
   musicBtn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
   musicBtn.title = playing ? 'Pause music' : 'Play music';
+  musicBtn.textContent = playing ? '❙❙' : '♪';
 };
 
 const playMusic = async (loud) => {
@@ -29,9 +34,10 @@ const playMusic = async (loud) => {
     setMusicState(true);
     musicBtn.classList.remove('error');
   } catch {
+    setMusicState(false);
     if (loud) {
       musicBtn.classList.add('error');
-      musicBtn.title = 'music.mp3 is missing next to this page';
+      musicBtn.title = 'No music.mp3 file next to this page';
     }
   }
 };
@@ -212,8 +218,8 @@ if (DOWNLOAD_PAGE) {
 }
 
 musicBtn.addEventListener('click', () => {
-  if (audio.paused) playMusic(true);
-  else stopMusic();
+  if (musicOn) stopMusic();
+  else playMusic(true);
 });
 
 const toggle = document.querySelector('.menu-toggle');
