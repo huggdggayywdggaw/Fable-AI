@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -318,20 +318,34 @@
     <section class="section-wrap section" id="updates">
       <div class="section-heading">
         <div><div class="eyebrow">10 / UPDATE LOG</div><h2>Every fix,<br><span>in one place.</span></h2></div>
-        <p>These are the changes to Fable AI. Each line is a change in the program. The top entry is still being built, so it is not in the download yet.</p>
+        <p>These are the changes to Fable AI. Each line is a change in the program. Newest first. This log covers the build you can download now, v1.0.1.</p>
       </div>
       <div class="log">
-        <article class="log-item wip">
+                <article class="log-item">
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
-            <span class="log-tag wip">IN PROGRESS</span>
+            <span class="log-tag fix">FIX</span>
+            <h3>Discord presence works</h3>
+            <ul>
+              <li>The status is switched on with the Connect button on the Discord page. The program no longer connects on its own, so you see the result of the press.</li>
+              <li>Disconnect clears the status in Discord. Refresh Status drops the connection and sets the status again for the times Discord does not draw it.</li>
+              <li>The page shows Connecting, Connected, or the last error in one sentence.</li>
+              <li>Every try writes <code>discord_rpc.log</code> next to the program, so a failure has a reason in plain text.</li>
+              <li>No status on your profile? Turn on "Display current activity as a status message" in Discord Settings, then Activity Privacy.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">14 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
             <h3>Game profiles</h3>
             <ul>
-              <li>A new Profiles page holds one profile for each game. Add a profile, name it, pick the active one, or remove it.</li>
+              <li>A Profiles page holds one profile for each game. Add a profile, pick the active one, or remove it.</li>
               <li>Pick the game from a list: CS2 / CS:GO, Valorant, Apex Legends, Overwatch 2 / CoD, Fortnite, Roblox and Rainbow Six Siege. The yaw and pitch numbers then come from that game.</li>
               <li>Type the sensitivity number from the game settings, then set yaw scale, pitch scale, FOV scale and base FOV.</li>
-              <li>The aim loop now reads the active profile for its calibration. A fresh install starts with one profile named UNIFIED.</li>
-              <li>This is the build in progress. It is not in the download yet.</li>
+              <li>The aim loop reads the active profile for its calibration. A fresh install starts with one profile named UNIFIED.</li>
+              <li>Shipped in v1.0.1.</li>
             </ul>
           </div>
         </article>
@@ -384,19 +398,7 @@
             </ul>
           </div>
         </article>
-        <article class="log-item">
-          <div class="log-date">14 DEC 2026</div>
-          <div class="log-body">
-            <span class="log-tag new">NEW</span>
-            <h3>Discord rich presence</h3>
-            <ul>
-              <li>The program connects to the local Discord client in the background, so the presence is up without a click.</li>
-              <li>Set the activity lines, the two images, the elapsed time and up to two buttons in the menu.</li>
-              <li>If Discord closes or is off, the worker retries on its own and shows the last error.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="log-item">
+                <article class="log-item">
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
             <span class="log-tag fix">FIX</span>
@@ -457,7 +459,7 @@
           </div>
         </article>
       </div>
-      <p class="fine-print">This log lists program changes only. An entry marked IN PROGRESS is still on the bench, and the download does not have it yet.</p>
+      <p class="fine-print">This log lists program changes only, for the current build. Changes to this website are not listed.</p>
     </section>
 
     <section class="download-section" id="download">
@@ -465,7 +467,7 @@
         <div>
           <div class="eyebrow">11 / DOWNLOAD</div>
           <h2>Get the<br><span>latest build.</span></h2>
-          <p>The build comes from our own download server. The zip holds the program and its DLLs. Check the SHA-256 in the notes before you run it, and read the install steps first.</p>
+          <p>The build comes from our own download server. The archive holds the program and its DLLs. Read the install steps before you run it.</p>
           <p class="repo-warning" hidden>Set your repository name in <code>script.js</code> before you publish this page.</p>
           <p class="repo-warning" id="downloadWarning" hidden>Set <code>DOWNLOAD_URL</code> in <code>script.js</code> to your external file link.</p>
         </div>
@@ -474,10 +476,10 @@
             <svg viewBox="0 0 24 24"><path d="M13.6 2 5 13.2h5.2L9.4 22 19 10.4h-5.6L13.6 2Z"/></svg>
           </div>
           <h3>Fable AI for Windows</h3>
-          <p><span id="dlFile">Fable AI v1.zip</span> · <span id="dlVersion">v1</span> · <span id="dlSize">47.62 MB</span></p>
+          <p><span id="dlFile">Fable AI V1.0.1.7z</span> · <span id="dlVersion">v1.0.1</span> · <span id="dlSize">478 MB</span></p>
           <a class="button primary" id="downloadBtn" href="#">Download for Windows <span>↓</span></a>
           <a class="button ghost small" id="downloadPage" href="#" hidden>All versions</a>
-          <small>The link opens our MediaFire page. Press the download button there. The zip holds the executable, the DLLs, and a default <code>config.ini</code>. Put your model file in <code>models</code> before the first run. Windows SmartScreen will warn about an unsigned program.</small>
+          <small>The link opens our file host. Press the download button there. The archive is a <code>.7z</code> file and holds the executable, the DLLs, and a default <code>config.ini</code>. Unpack it with 7-Zip. Put your model file in <code>models</code> before the first run. Windows SmartScreen will warn about an unsigned program.</small>
         </div>
       </div>
     </section>
@@ -556,6 +558,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>

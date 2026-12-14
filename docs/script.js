@@ -1,14 +1,14 @@
 // Download link: the full https URL of the zip file.
 // This is NOT a GitHub link.
-const DOWNLOAD_URL = "https://www.mediafire.com/file/ht6yp4yf3eb7bx4/Fable+AI+v1.zip/file";
+const DOWNLOAD_URL = "https://filebin.net/ydofv2x1hjgqm106/Fable%20AI%20V1.0.1.7z";
 
 // Optional page or folder with all versions. Leave "" to hide the button.
 const DOWNLOAD_PAGE = "";
 
 // What the download card shows.
-const DOWNLOAD_FILE = "Fable AI v1.zip";
-const DOWNLOAD_VERSION = "v1";
-const DOWNLOAD_SIZE = "47.62 MB";
+const DOWNLOAD_FILE = "Fable AI V1.0.1.7z";
+const DOWNLOAD_VERSION = "v1.0.1";
+const DOWNLOAD_SIZE = "478 MB";
 
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
