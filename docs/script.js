@@ -10,6 +10,12 @@ const DOWNLOAD_FILE = "Fable AI V1.0.1.7z";
 const DOWNLOAD_VERSION = "v1.0.1";
 const DOWNLOAD_SIZE = "478 MB";
 
+// Rose, the Roblox external version. Full https link to the zip.
+const ROSE_URL = "https://gofile.io/d/laXIfmRE";
+const ROSE_FILE = "Rose v1.0.0.zip";
+const ROSE_VERSION = "v1.0.0";
+const ROSE_SIZE = "1.7 MB";
+
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -215,6 +221,17 @@ if (DOWNLOAD_PAGE) {
   downloadPage.target = '_blank';
   downloadPage.rel = 'noopener';
   downloadPage.hidden = false;
+}
+
+document.querySelector('#roseFile').textContent = ROSE_FILE;
+document.querySelector('#roseVersion').textContent = ROSE_VERSION;
+document.querySelector('#roseSize').textContent = ROSE_SIZE;
+
+const roseBtn = document.querySelector('#roseBtn');
+if (ROSE_URL) {
+  roseBtn.href = ROSE_URL;
+} else {
+  roseBtn.hidden = true;
 }
 
 musicBtn.addEventListener('click', () => {

@@ -154,6 +154,8 @@ kbd{font:11px 'DM Mono';letter-spacing:.05em;color:#e6d6ff;background:#1c1329;bo
 .download-card p,.download-card small{font-size:11px;color:#8e829c;margin:4px 0 0}
 .download-card .button{width:100%;margin:18px 0 0}
 .download-card small{display:block;line-height:1.7;margin-top:16px}
+.rose-grid{margin-top:13px}
+.rose-card{max-width:460px;margin-top:26px}
 
 /* legal */
 .legal{padding-bottom:120px}
@@ -175,6 +177,7 @@ footer{border-top:1px solid #ffffff18;padding:25px 0}
   .steps{grid-template-columns:1fr 1fr}
   .download-inner{grid-template-columns:1fr}
   .download-card{max-width:460px}
+  .rose-card{margin-top:22px}
   .section-heading{display:block}
   .section-heading>p{margin-top:22px}
 }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <script>
     document.documentElement.classList.add('intro-on');
     setTimeout(function () {
@@ -54,6 +54,7 @@
       <a href="#models">Models</a>
       <a href="#hardware">Hardware</a>
       <a href="#firmware">Firmware</a>
+      <a href="#rose">Roblox</a>
       <a href="#updates">Updates</a>
       <a href="#requirements">Requirements</a>
       <a href="#credits">Credits</a>
@@ -315,13 +316,118 @@
       <p class="fine-print">To flash: hold the BOOTSEL button, plug the board into USB, then copy the .uf2 file to the drive that appears. The board restarts and is ready. In Fable AI set Mouse input to RP2350, port to the USB Serial Device (usually COM3), and baud rate to 921600. Turn RP2350 17-bit Mouse and RP2350 Enable Keys off. These files are free to use. Do not sell them or post them as your own.</p>
     </section>
 
+    <section class="section dark-section" id="rose">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><div class="eyebrow">10 / ROBLOX EXTERNAL</div><h2>Roblox external.<br><span>No injection.</span></h2></div>
+          <p>Rose is a second program, built for Roblox. It runs as its own process, reads Roblox memory from outside, and draws its own overlay over the game. It does not inject a DLL into Roblox. Rose is separate from Fable AI and has its own download.</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-card">
+            <span class="path-tag">AIMBOT</span>
+            <h3>Camera and mouse aim</h3>
+            <p>Pick Camera or Mouse Aim, then Head, Torso or Closest Point. Set the FOV circle, Sticky Aim, FOV check, knocked check and a keybind. Smoothing and prediction have separate X and Y sliders, and an optional shake adds natural movement.</p>
+          </article>
+          <article class="path-card">
+            <span class="path-tag">SILENT AIM</span>
+            <h3>Shot redirection</h3>
+            <p>Silent aim moves your shots onto a target inside the FOV without moving the camera. Pick Head, Torso or Closest to Mouse, turn on mouse spoof, and set a separate FOV for the Double Barrel, Tactical Shotgun and Revolver.</p>
+          </article>
+          <article class="path-card">
+            <span class="path-tag">VISUALS</span>
+            <h3>ESP that tells you more</h3>
+            <p>Boxes in normal or corner style, name, distance, held tool, weapon icon, highlight, health bar with text, local player, target marker and a feature indicator. Each element has its own colour.</p>
+          </article>
+          <article class="path-card">
+            <span class="path-tag">MOVEMENT</span>
+            <h3>Movement and extra tools</h3>
+            <p>Walkspeed with Normal, Reloading or Low Health modes, Noclip, Freeze Players, Tickrate, Fly in Velocity or CFrame mode, Infinite Jump, Freecam, Hitbox Expander, Click TP and Lock Cam. Every tool has its own keybind.</p>
+          </article>
+        </div>
+        <div class="path-grid rose-grid">
+          <article class="path-card">
+            <span class="path-tag">QUALITY OF LIFE</span>
+            <h3>Stays ready after a Roblox update</h3>
+            <p>Rose fetches offsets for the running Roblox version from 99offsetz.bot.nu at start and after each reattach, and keeps its built-in values for anything missing. If Roblox closes, Rose waits and reattaches when Roblox starts again. Aim waits while the text chat is open.</p>
+          </article>
+          <article class="path-card">
+            <span class="path-tag">MENU</span>
+            <h3>Menu, configs and Dex Explorer</h3>
+            <p>Six tabs: Aimbot, Silent, Visuals, Misc, Settings and Configs. Open the menu with Insert by default. Watermark, streamproof, hide console, accent colour and Unload sit in Settings. Configs save to JSON, and one can auto-load on start. Dex Explorer shows the game tree in its own window.</p>
+          </article>
+        </div>
+        <div class="download-card rose-card">
+          <div class="download-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13.6 2 5 13.2h5.2L9.4 22 19 10.4h-5.6L13.6 2Z"/></svg>
+          </div>
+          <h3>Rose for Roblox</h3>
+          <p><span id="roseFile">Rose v1.0.0.zip</span> · <span id="roseVersion">v1.0.0</span> · <span id="roseSize">1.7 MB</span></p>
+          <a class="button primary" id="roseBtn" href="#" target="_blank" rel="noopener">Download Rose <span>↓</span></a>
+          <small>The link opens GoFile. Press the download button there. The archive holds <code>Rose.exe</code>. Start Roblox, then run Rose.exe. Rose needs the Microsoft Visual C++ Redistributable (x64) and an internet connection for the offset check. Windows SmartScreen will warn about an unsigned program.</small>
+        </div>
+      </div>
+    </section>
+
     <section class="section-wrap section" id="updates">
       <div class="section-heading">
-        <div><div class="eyebrow">10 / UPDATE LOG</div><h2>Every fix,<br><span>in one place.</span></h2></div>
-        <p>These are the changes to Fable AI. Each line is a change in the program. Newest first. This log covers the build you can download now, v1.0.1.</p>
+        <div><div class="eyebrow">11 / UPDATE LOG</div><h2>Every fix,<br><span>in one place.</span></h2></div>
+        <p>These are the changes to Fable AI and Rose, the Roblox external version. Each line is a change in the program. Newest first. Fable AI is at v1.0.1. Rose is at v1.0.0.</p>
       </div>
       <div class="log">
-                <article class="log-item">
+        <article class="log-item">
+          <div class="log-date">17 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Roblox external version: Rose</h3>
+            <ul>
+              <li>Rose is a new program for Roblox. It runs as its own process, reads Roblox memory from outside, and draws its own overlay over the game. It does not inject a DLL into Roblox.</li>
+              <li>Rose is a separate download from Fable AI. This is its first build, v1.0.0.</li>
+              <li>It attaches to <code>RobloxPlayerBeta.exe</code>. If Roblox closes, Rose waits and reattaches when Roblox starts again.</li>
+              <li>On start and after each reattach, Rose fetches offsets for the running Roblox version from 99offsetz.bot.nu. Anything the site does not have stays at the built-in value.</li>
+              <li>Aim pauses while the Roblox text chat is open.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">17 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Rose aimbot and silent aim</h3>
+            <ul>
+              <li>Aimbot tab: Camera or Mouse Aim, Head / Torso / Closest Point, Sticky Aim, FOV check, knocked check, and a keybind with hold, toggle or always mode.</li>
+              <li>Camera and mouse smoothing and prediction use separate X and Y sliders. Optional shake adds small movement to the camera.</li>
+              <li>The FOV circle has size, colour, fill, rotate and rainbow options.</li>
+              <li>Silent tab redirects shots from a target inside the FOV without moving the camera. It has Head / Torso / Closest to Mouse, mouse spoof, Sticky Aim, and a separate FOV for the Double Barrel, Tactical Shotgun and Revolver.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">17 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Rose visuals and movement</h3>
+            <ul>
+              <li>Visuals tab: boxes in normal or corner style, name, distance, held tool, weapon icon, highlight, health bar with optional health text, local player, target marker, and a feature indicator you can place on screen.</li>
+              <li>Every visual element has its own colour picker.</li>
+              <li>Misc tab: Walkspeed with Normal, Reloading or Low Health conditions, Noclip with Block TP back, Freeze Players, Tickrate, Fly in Velocity or CFrame mode, Infinite Jump, Freecam, Hitbox Expander with X, Y and Z size, Click TP and Lock Cam.</li>
+              <li>Each tool has its own keybind where it needs one.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-date">17 DEC 2026</div>
+          <div class="log-body">
+            <span class="log-tag new">NEW</span>
+            <h3>Rose menu, configs and extras</h3>
+            <ul>
+              <li>Six tabs: Aimbot, Silent, Visuals, Misc, Settings and Configs. The menu opens with Insert by default and the key can be changed.</li>
+              <li>Settings holds the watermark (drag it to move), streamproof so the menu stays out of captures, hide console, accent colour and an Unload button.</li>
+              <li>Dex Explorer shows the Roblox game tree with class icons in its own window.</li>
+              <li>Configs save to JSON in your AppData folder. Load, save, delete, or set one config to load on start.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="log-item">
           <div class="log-date">14 DEC 2026</div>
           <div class="log-body">
             <span class="log-tag fix">FIX</span>
@@ -459,13 +565,13 @@
           </div>
         </article>
       </div>
-      <p class="fine-print">This log lists program changes only, for the current build. Changes to this website are not listed.</p>
+      <p class="fine-print">This log lists program changes only, for the current builds of Fable AI and Rose. Changes to this website are not listed.</p>
     </section>
 
     <section class="download-section" id="download">
       <div class="section-wrap download-inner">
         <div>
-          <div class="eyebrow">11 / DOWNLOAD</div>
+          <div class="eyebrow">12 / DOWNLOAD</div>
           <h2>Get the<br><span>latest build.</span></h2>
           <p>The build comes from our own download server. The archive holds the program and its DLLs. Read the install steps before you run it.</p>
           <p class="repo-warning" hidden>Set your repository name in <code>script.js</code> before you publish this page.</p>
@@ -485,7 +591,7 @@
     </section>
 
     <section class="section-wrap section legal" id="legal">
-      <div class="eyebrow">12 / THE FINE PRINT</div>
+              <div class="eyebrow">13 / THE FINE PRINT</div>
       <h2>Policies &amp; <span>terms.</span></h2>
       <div class="legal-grid">
         <article>
@@ -517,7 +623,7 @@
 
     <section class="section-wrap section credits" id="credits">
       <div class="section-heading">
-        <div><div class="eyebrow">13 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
+        <div><div class="eyebrow">14 / CREDITS</div><h2>Built by<br><span>pzml.</span></h2></div>
         <p>Fable AI is designed, built and run by one person. The program, the model work and this page are all his.</p>
       </div>
       <div class="credits-grid">
@@ -558,6 +664,6 @@
     </div>
     <button id="musicBtn" class="music-btn" type="button" aria-label="Play music" aria-pressed="false" title="Play music">♪</button>
   </div>
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>
