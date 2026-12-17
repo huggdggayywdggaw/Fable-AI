@@ -144,8 +144,7 @@ kbd{font:11px 'DM Mono';letter-spacing:.05em;color:#e6d6ff;background:#1c1329;bo
 
 /* download */
 .download-section{background:radial-gradient(ellipse at 75% 50%,#351653,#120c1d 55%,#0b0812);border-block:1px solid #ffffff16;padding:90px 0}
-.download-inner{display:grid;grid-template-columns:1fr 400px;align-items:center;gap:60px}
-.download-inner>div:first-child>p{max-width:430px;color:#a69bb2;font-size:13px;line-height:1.85}
+.download-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
 .repo-warning{color:#ffd479 !important;font-size:12px !important;border-left:2px solid #ffd479;padding-left:12px}
 .download-card{padding:26px;background:#0b0815;border:1px solid #b77af855;box-shadow:0 15px 60px #0006}
 .download-symbol{width:48px;height:48px;display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#4c1d95);margin-bottom:18px}
@@ -154,8 +153,6 @@ kbd{font:11px 'DM Mono';letter-spacing:.05em;color:#e6d6ff;background:#1c1329;bo
 .download-card p,.download-card small{font-size:11px;color:#8e829c;margin:4px 0 0}
 .download-card .button{width:100%;margin:18px 0 0}
 .download-card small{display:block;line-height:1.7;margin-top:16px}
-.rose-grid{margin-top:13px}
-.rose-card{max-width:460px;margin-top:26px}
 
 /* legal */
 .legal{padding-bottom:120px}
@@ -175,9 +172,8 @@ footer{border-top:1px solid #ffffff18;padding:25px 0}
   .about-grid{grid-template-columns:1fr;gap:32px}
   .feature-grid{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr 1fr}
-  .download-inner{grid-template-columns:1fr}
+  .download-cards{grid-template-columns:1fr}
   .download-card{max-width:460px}
-  .rose-card{margin-top:22px}
   .section-heading{display:block}
   .section-heading>p{margin-top:22px}
 }

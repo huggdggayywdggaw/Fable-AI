@@ -10,11 +10,11 @@ const DOWNLOAD_FILE = "Fable AI V1.0.1.7z";
 const DOWNLOAD_VERSION = "v1.0.1";
 const DOWNLOAD_SIZE = "478 MB";
 
-// Rose, the Roblox external version. Full https link to the zip.
-const ROSE_URL = "https://gofile.io/d/laXIfmRE";
-const ROSE_FILE = "Rose v1.0.0.zip";
-const ROSE_VERSION = "v1.0.0";
-const ROSE_SIZE = "1.7 MB";
+// Fable External, the Roblox external version. Full https link to the zip.
+const EXTERNAL_URL = "https://gofile.io/d/okQ2uSg4";
+const EXTERNAL_FILE = "Fable External v1.0.0.zip";
+const EXTERNAL_VERSION = "v1.0.0";
+const EXTERNAL_SIZE = "1.7 MB";
 
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -223,15 +223,15 @@ if (DOWNLOAD_PAGE) {
   downloadPage.hidden = false;
 }
 
-document.querySelector('#roseFile').textContent = ROSE_FILE;
-document.querySelector('#roseVersion').textContent = ROSE_VERSION;
-document.querySelector('#roseSize').textContent = ROSE_SIZE;
+document.querySelector('#externalFile').textContent = EXTERNAL_FILE;
+document.querySelector('#externalVersion').textContent = EXTERNAL_VERSION;
+document.querySelector('#externalSize').textContent = EXTERNAL_SIZE;
 
-const roseBtn = document.querySelector('#roseBtn');
-if (ROSE_URL) {
-  roseBtn.href = ROSE_URL;
+const externalBtn = document.querySelector('#externalBtn');
+if (EXTERNAL_URL) {
+  externalBtn.href = EXTERNAL_URL;
 } else {
-  roseBtn.hidden = true;
+  externalBtn.hidden = true;
 }
 
 musicBtn.addEventListener('click', () => {
